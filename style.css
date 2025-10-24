@@ -1,0 +1,928 @@
+/* 基本スタイル */
+body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    line-height: 1.5;
+    margin: 0;
+    padding: 15px;
+    background-color: #fdf6f0;
+    color: #5d5d5d;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+.site-logo {
+    height: 67.6px !important; /* ロゴの高さ (52px * 1.3) */
+    display: block;
+    margin-top: 15px !important; /* 1cm + 0.5cm = 1.5cm (約15px) 下に移動 */
+}
+
+#user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#current-user {
+    font-weight: 700;
+    color: #e87a90;
+    font-size: 1.1em;
+}
+
+#logout-btn {
+    background-color: #f7b8c6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#logout-btn:hover {
+    background-color: #e87a90;
+    transform: translateY(-1px);
+}
+
+main {
+    max-width: 940px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+    display: flex;
+    gap: 30px;
+}
+
+/* フォーム */
+#subscription-form {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background-color: #fffaf5;
+    padding: 25px;
+    border-radius: 18px;
+    border: 2px dashed #e8d1c5;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: #e87a90;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 0.95em;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e8d1c5;
+    border-radius: 12px;
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 0.95em;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #e87a90;
+    box-shadow: 0 0 6px rgba(232, 122, 144, 0.2);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.subscription-type-selector,
+.necessity-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.type-btn,
+.necessity-btn {
+    flex-grow: 1;
+    padding: 8px;
+    border: 2px solid #e8d1c5;
+    border-radius: 12px;
+    background-color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    color: #a08c84;
+    transition: all 0.3s;
+    font-size: 0.9em;
+}
+
+.type-btn.active,
+.necessity-btn.active {
+    background-color: #e87a90;
+    color: #fff;
+    border-color: #e87a90;
+}
+
+button[type="submit"] {
+    background-color: #e87a90;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 8px;
+}
+
+button[type="submit"]:hover {
+    background-color: #d96a80;
+    transform: translateY(-2px);
+}
+
+
+#right-panel {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* サブスクリプションリスト */
+#subscription-list-section h2,
+#total-amount-section h2 {
+    border-bottom: 3px solid #e87a90;
+    padding-bottom: 8px;
+    color: #e87a90;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+#subscription-list {
+    list-style: none;
+    padding: 0;
+}
+
+#subscription-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px;
+    margin-bottom: 12px;
+    background-color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+#subscription-list li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.subscription-summary {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 12px;
+}
+
+.subscription-summary .service-name {
+    font-weight: 700;
+    color: #5d5d5d;
+    font-size: 1.2em;
+}
+
+.subscription-summary .fee {
+    font-weight: 700;
+    color: #e87a90;
+    font-size: 1.1em;
+    margin-left: auto;
+}
+
+.necessity-display {
+    font-weight: 700;
+    font-size: 0.85em;
+    padding: 3px 8px;
+    border-radius: 8px;
+    color: white;
+}
+
+.necessity-display.must {
+    background-color: #82c9e8;
+}
+
+.necessity-display.want {
+    background-color: #f2c87c;
+}
+
+.toggle-details-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4em;
+    color: #c0c0c0;
+    padding: 0 4px;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.toggle-details-btn:hover {
+    color: #e87a90;
+}
+
+.subscription-details-expanded {
+    width: 100%;
+    padding: 12px 0;
+    border-top: 1px solid #f0e5e0;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.subscription-details-expanded.hidden {
+    display: none;
+}
+
+.subscription-details-expanded p {
+    margin: 4px 0;
+    font-size: 0.9em;
+    color: #7d7d7d;
+}
+
+.must-item {
+    border-left: 5px solid #82c9e8;
+}
+
+.want-item {
+    border-left: 5px solid #f2c87c;
+}
+
+.delete-btn {
+    background-color: #f7b8c6;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #e87a90;
+    transform: translateY(-1px);
+}
+
+/* 合計金額 */
+#total-amount-section {
+    background-color: #fffaf5;
+    padding: 18px;
+    border-radius: 18px;
+    border: 2px dashed #e8d1c5;
+}
+
+#total-amount-section p {
+    text-align: right;
+    font-size: 1.1em;
+    font-weight: 700;
+    margin: 8px 0;
+    color: #a08c84;
+}
+
+#monthly-total-amount,
+#yearly-total-amount {
+    color: #e87a90;
+    font-size: 1.5em;
+    margin-left: 12px;
+}
+
+/* 認証画面のスタイル */
+#auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fdf6f0;
+}
+
+#auth-box {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-logo {
+    height: 101.4px !important; /* ログイン画面のロゴの高さ (78px * 1.3) */
+    margin-bottom: 20px;
+    margin-top: 15px !important; /* 1cm + 0.5cm = 1.5cm (約15px) 下に移動 */
+}
+
+.auth-h2 {
+    color: #e87a90;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+#auth-container .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+#auth-container .form-group label {
+    font-weight: 700;
+    color: #e87a90;
+    margin-bottom: 5px;
+    display: block;
+    font-size: 0.95em;
+}
+
+#auth-container input[type="text"],
+#auth-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e8d1c5;
+    border-radius: 12px;
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 0.95em;
+}
+
+#auth-container input[type="text"]:focus,
+#auth-container input[type="password"]:focus {
+    outline: none;
+    border-color: #e87a90;
+    box-shadow: 0 0 6px rgba(232, 122, 144, 0.2);
+}
+
+#auth-container button[type="submit"] {
+    background-color: #e87a90;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 10px;
+    width: 100%;
+}
+
+#auth-container button[type="submit"]:hover {
+    background-color: #d96a80;
+    transform: translateY(-2px);
+}
+
+.auth-switch {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #a08c84;
+}
+
+.auth-switch a {
+    color: #e87a90;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* モバイルフレンドリー */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    main {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    #subscription-form {
+        flex: none;
+        width: auto;
+        margin: 0;
+    }
+
+    .site-logo {
+        height: 59.15px !important; /* 45.5px * 1.3 */
+    }
+
+    .subscription-summary {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .subscription-summary .fee {
+        margin-left: 0;
+        width: 100%;
+        text-align: right;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #user-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    main {
+        padding: 15px;
+    }
+    .site-logo {
+        height: 50.7px !important; /* 39px * 1.3 */
+    }
+    #subscription-form {
+        padding: 20px;
+    }
+    #subscription-list li {
+        padding: 15px;
+    }
+    .subscription-summary .service-name {
+        font-size: 1.1em;
+    }
+    .subscription-summary .fee {
+        font-size: 1em;
+    }
+
+    #auth-box {
+        padding: 20px;
+    }
+
+    .auth-logo {
+        height: 84.5px !important; /* 65px * 1.3 */
+    }
+
+    .auth-h2 {
+        font-size: 1.5em;
+    }
+}
+
+
+/* フォーム */
+#subscription-form {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background-color: #fffaf5;
+    padding: 25px;
+    border-radius: 18px;
+    border: 2px dashed #e8d1c5;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: #e87a90;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 0.95em;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e8d1c5;
+    border-radius: 12px;
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 0.95em;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #e87a90;
+    box-shadow: 0 0 6px rgba(232, 122, 144, 0.2);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.subscription-type-selector,
+.necessity-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.type-btn,
+.necessity-btn {
+    flex-grow: 1;
+    padding: 8px;
+    border: 2px solid #e8d1c5;
+    border-radius: 12px;
+    background-color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    color: #a08c84;
+    transition: all 0.3s;
+    font-size: 0.9em;
+}
+
+.type-btn.active,
+.necessity-btn.active {
+    background-color: #e87a90;
+    color: #fff;
+    border-color: #e87a90;
+}
+
+button[type="submit"] {
+    background-color: #e87a90;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 8px;
+}
+
+button[type="submit"]:hover {
+    background-color: #d96a80;
+    transform: translateY(-2px);
+}
+
+
+#right-panel {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* サブスクリプションリスト */
+#subscription-list-section h2,
+#total-amount-section h2 {
+    border-bottom: 3px solid #e87a90;
+    padding-bottom: 8px;
+    color: #e87a90;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+#subscription-list {
+    list-style: none;
+    padding: 0;
+}
+
+#subscription-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px;
+    margin-bottom: 12px;
+    background-color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+#subscription-list li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.subscription-summary {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 12px;
+}
+
+.subscription-summary .service-name {
+    font-weight: 700;
+    color: #5d5d5d;
+    font-size: 1.2em;
+}
+
+.subscription-summary .fee {
+    font-weight: 700;
+    color: #e87a90;
+    font-size: 1.1em;
+    margin-left: auto;
+}
+
+.necessity-display {
+    font-weight: 700;
+    font-size: 0.85em;
+    padding: 3px 8px;
+    border-radius: 8px;
+    color: white;
+}
+
+.necessity-display.must {
+    background-color: #82c9e8;
+}
+
+.necessity-display.want {
+    background-color: #f2c87c;
+}
+
+.toggle-details-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4em;
+    color: #c0c0c0;
+    padding: 0 4px;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.toggle-details-btn:hover {
+    color: #e87a90;
+}
+
+.subscription-details-expanded {
+    width: 100%;
+    padding: 12px 0;
+    border-top: 1px solid #f0e5e0;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.subscription-details-expanded.hidden {
+    display: none;
+}
+
+.subscription-details-expanded p {
+    margin: 4px 0;
+    font-size: 0.9em;
+    color: #7d7d7d;
+}
+
+.must-item {
+    border-left: 5px solid #82c9e8;
+}
+
+.want-item {
+    border-left: 5px solid #f2c87c;
+}
+
+.delete-btn {
+    background-color: #f7b8c6;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #e87a90;
+    transform: translateY(-1px);
+}
+
+/* 合計金額 */
+#total-amount-section {
+    background-color: #fffaf5;
+    padding: 18px;
+    border-radius: 18px;
+    border: 2px dashed #e8d1c5;
+}
+
+#total-amount-section p {
+    text-align: right;
+    font-size: 1.1em;
+    font-weight: 700;
+    margin: 8px 0;
+    color: #a08c84;
+}
+
+#monthly-total-amount,
+#yearly-total-amount {
+    color: #e87a90;
+    font-size: 1.5em;
+    margin-left: 12px;
+}
+
+/* 認証画面のスタイル */
+#auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* 画面全体に広げる */
+    background-color: #fdf6f0;
+}
+
+#auth-box {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 400px; /* フォームの最大幅 */
+    text-align: center;
+}
+
+.auth-title {
+    color: #e87a90;
+    font-size: 2.8em;
+    margin-bottom: 20px;
+}
+
+.auth-h2 {
+    color: #e87a90;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+#auth-container .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+#auth-container .form-group label {
+    font-weight: 700;
+    color: #e87a90;
+    margin-bottom: 5px;
+    display: block;
+    font-size: 0.95em;
+}
+
+#auth-container input[type="text"],
+#auth-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e8d1c5;
+    border-radius: 12px;
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 0.95em;
+}
+
+#auth-container input[type="text"]:focus,
+#auth-container input[type="password"]:focus {
+    outline: none;
+    border-color: #e87a90;
+    box-shadow: 0 0 6px rgba(232, 122, 144, 0.2);
+}
+
+#auth-container button[type="submit"] {
+    background-color: #e87a90;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 10px;
+    width: 100%;
+}
+
+#auth-container button[type="submit"]:hover {
+    background-color: #d96a80;
+    transform: translateY(-2px);
+}
+
+.auth-switch {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #a08c84;
+}
+
+.auth-switch a {
+    color: #e87a90;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* モバイルフレンドリー */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    main {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    #subscription-form {
+        flex: none;
+        width: auto;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .subscription-summary {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .subscription-summary .fee {
+        margin-left: 0;
+        width: 100%;
+        text-align: right;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #user-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    main {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    #subscription-form {
+        padding: 20px;
+    }
+    #subscription-list li {
+        padding: 15px;
+    }
+    .subscription-summary .service-name {
+        font-size: 1.1em;
+    }
+    .subscription-summary .fee {
+        font-size: 1em;
+    }
+
+    #auth-box {
+        padding: 20px;
+    }
+
+    .auth-title {
+        font-size: 2.2em;
+    }
+
+    .auth-h2 {
+        font-size: 1.5em;
+    }
+}

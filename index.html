@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チリツモ - サブスク管理アプリ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <img src="logo.png" alt="チリツモ" class="site-logo">
+            <div id="user-info">
+                <span id="current-user"></span>
+                <button id="logout-btn">ログアウト</button>
+            </div>
+        </header>
+        <main>
+            <form id="subscription-form">
+                <div class="form-group">
+                    <label for="service-name">サービス名</label>
+                    <input type="text" id="service-name" placeholder="例: Netflix" required>
+                </div>
+                <div class="form-group">
+                    <label for="monthly-fee">料金</label>
+                    <input type="number" id="monthly-fee" placeholder="例: 990" required>
+                </div>
+                <div class="form-group">
+                    <label>期間</label>
+                    <div class="subscription-type-selector" id="subscription-type-selector">
+                        <button type="button" class="type-btn" data-value="monthly">月単位</button>
+                        <button type="button" class="type-btn" data-value="yearly">年単位</button>
+                    </div>
+                    <input type="hidden" id="subscription-type" value="monthly">
+                </div>
+                <div class="form-group">
+                    <label>必要度</label>
+                    <div class="necessity-selector" id="necessity-selector">
+                        <button type="button" class="necessity-btn" data-value="must">MUST</button>
+                        <button type="button" class="necessity-btn" data-value="want">WANT</button>
+                    </div>
+                    <input type="hidden" id="necessity" value="must">
+                </div>
+                <div class="form-group">
+                    <label for="cancellation-method">解約方法</label>
+                    <textarea id="cancellation-method" placeholder="例: 公式サイトから解約"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="payment-date">支払い日 (毎月)</label>
+                    <input type="number" id="payment-date" min="1" max="31" placeholder="例: 25">
+                </div>
+                <button type="submit">登録</button>
+            </form>
+            <div id="right-panel">
+                <section id="subscription-list-section">
+                    <h2>登録サブスク一覧</h2>
+                    <ul id="subscription-list"></ul>
+                </section>
+                <section id="total-amount-section">
+                    <h2>合計金額</h2>
+                    <p>月額合計: <span id="monthly-total-amount">0</span> 円</p>
+                    <p>年額合計: <span id="yearly-total-amount">0</span> 円</p>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
